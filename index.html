@@ -556,11 +556,46 @@ function prepareSetup() {
     ' | Region: ' + region +
     '. Next verify billing, permissions and Terraform configuration in Google Cloud.';
 }
+/* CLOUD CAMPUS PHASE 3.1 */
+
+const weeklyGoal = 10;
+
+let completedTasks = Number(
+    localStorage.getItem("cloudCampusTasks") || 0
+);
+
+function updateDashboard() {
+    const percentage = Math.min(
+        100,
+        Math.round((completedTasks / weeklyGoal) * 100)
+    );
+
+    document.getElementById("phase3Progress").value = percentage;
+
+    document.getElementById("phase3Counter").textContent =
+        completedTasks;
+
+    document.getElementById("phase3Percentage").textContent =
+        percentage + "% Completed";
+
+    localStorage.setItem("cloudCampusTasks", completedTasks);
+}
+
+function completeTask() {
+    if (completedTasks < weeklyGoal) {
+        completedTasks++;
+        updateDashboard();
+    }
+}
+updateDashboard();
 </script>
-<!-- CLOUD CAMPUS PHASE 3 -->
+<!-- CLOUD CAMPUS PHASE 3.1 -->
+
 <section class="phase3" id="phase3">
-    <h2>Cloud Campus - Phase 3</h2>
-    <p>Welcome to your Student Learning Dashboard!</p>
+
+    <h2>Cloud Campus - Phase 3.1</h2>
+
+    <p>Welcome to your Interactive Student Dashboard!</p>
 
     <div class="achievement">
         <h3>🏆 Your Achievements</h3>
@@ -568,20 +603,39 @@ function prepareSetup() {
     </div>
 
     <div class="learning-goal">
+
         <h3>🎯 Weekly Learning Goal</h3>
-        <p>Complete your weekly learning activities.</p>
-        <progress value="40" max="100"></progress>
-        <p>40% Completed</p>
+
+        <p>Completed Tasks:
+            <span id="phase3Counter">0</span> / 10
+        </p>
+
+        <progress
+            id="phase3Progress"
+            value="0"
+            max="100">
+        </progress>
+
+        <p id="phase3Percentage">0% Completed</p>
+
+        <button onclick="completeTask()">
+            Complete Task +
+        </button>
+
     </div>
 
     <div class="recent-activity">
+
         <h3>📚 Recent Activity</h3>
+
         <ul>
             <li>Phase 1 - Completed</li>
             <li>Phase 2 - Completed</li>
             <li>Phase 3 - In Progress</li>
         </ul>
+
     </div>
+
 </section>
 </body>
 </html>
