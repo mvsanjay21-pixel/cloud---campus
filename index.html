@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cloud Campus | Student Cloud & Terraform</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fc;color:#17233c}
+header{background:#142b50;color:white;padding:22px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+header h1{margin:0;font-size:25px}
+header p{margin:6px 0 0;color:#c6d8f4;font-size:13px}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:14px}
+.hero{padding:45px 7%;background:linear-gradient(120deg,#153c73,#2563c9);color:white}
+.hero h2{font-size:32px;margin:0 0 12px}
+.hero p{max-width:620px;line-height:1.6;color:#e3edff}
+.container{max-width:1050px;margin:auto;padding:25px 18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:15px;margin-bottom:28px}
+.card{background:white;border-radius:12px;padding:20px;box-shadow:0 3px 14px #17233c0d}
+.stat strong{font-size:25px;color:#2363c5;display:block;margin-bottom:5px}
+h2.section{font-size:22px;margin-top:30px}
+.task{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid #e8edf5}
+.task input{width:19px;height:19px;accent-color:#2563c9}
+.task label{line-height:1.5}
+.task.done label{text-decoration:line-through;color:#8994a5}
+.progress{height:10px;background:#e5ebf5;border-radius:10px;overflow:hidden;margin-top:12px}
+#bar{height:100%;width:0;background:#2670d5;transition:.2s}
+button{background:#2563c9;color:white;border:0;padding:11px 17px;border-radius:7px;cursor:pointer;font-weight:bold}
+button:hover{background:#174c9c}
+input[type=text],select{width:100%;padding:12px;border:1px solid #ccd5e3;border-radius:7px;margin:8px 0 15px;font-size:14px;background:white}
+.code{background:#101d31;color:#d9e9ff;padding:17px;border-radius:9px;overflow-x:auto;white-space:pre-wrap;line-height:1.6;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:15px}
+.small{font-size:13px;color:#64748b;line-height:1.6}
+footer{text-align:center;padding:25px;background:#142b50;color:#dce8fa;margin-top:35px}
+</style>
+</head>
+<body>
+<header>
+<div>
+<h1>☁ Cloud Campus</h1>
+<p>Student Cloud & Terraform Learning Platform</p>
+</div>
+<nav>
+<a href="#dashboard">Dashboard</a>
+<a href="#checklist">Checklist</a>
+<a href="#terraform">Terraform</a>
+<a href="#assistant">Setup Assistant</a>
+</nav>
+</header>
+
+<section class="hero">
+<h2>Learn Cloud. Build Skills. Deploy with Confidence.</h2>
+<p>A beginner-friendly workspace for students learning cloud computing, Terraform and Google Cloud. Follow guided steps and understand your first cloud project.</p>
+<a href="#checklist"><button>Start Learning →</button></a>
+</section>
+
+<main class="container" id="dashboard">
+<h2 class="section">Student Dashboard</h2>
+<div class="stats">
+<div class="card stat"><strong id="completed">0</strong>Tasks completed</div>
+<div class="card stat"><strong id="remaining">6</strong>Tasks remaining</div>
+<div class="card stat"><strong id="percent">0%</strong>Progress</div>
+</div>
+
+<section id="checklist" class="card">
+<h2>📋 Cloud Deployment Checklist</h2>
+<p class="small">Complete these steps as you prepare your cloud project.</p>
+<div id="tasks">
+<div class="task"><input type="checkbox" id="t1"><label for="t1">Understand cloud computing basics</label></div>
+<div class="task"><input type="checkbox" id="t2"><label for="t2">Create or access a Google Cloud project</label></div>
+<div class="task"><input type="checkbox" id="t3"><label for="t3">Learn Terraform fundamentals</label></div>
+<div class="task"><input type="checkbox" id="t4"><label for="t4">Review your Terraform configuration</label></div>
+<div class="task"><input type="checkbox" id="t5"><label for="t5">Check project ID and cloud region</label></div>
+<div class="task"><input type="checkbox" id="t6"><label for="t6">Review deployment costs and permissions</label></div>
+</div>
+<div class="progress"><div id="bar"></div></div>
+<p class="small" id="status">Your learning journey starts here!</p>
+</section>
+
+<section id="terraform">
+<h2 class="section">🚀 Terraform Learning Lab</h2>
+<div class="grid">
+<div class="card">
+<h3>What is Terraform?</h3>
+<p class="small">Terraform is an Infrastructure as Code tool. It helps developers define and manage infrastructure using configuration files.</p>
+</div>
+<div class="card">
+<h3>Why learn Terraform?</h3>
+<p class="small">Learn repeatable infrastructure configuration, version control and cloud automation concepts.</p>
+</div>
+</div>
+<div class="card" style="margin-top:15px">
+<h3>Example Terraform Configuration</h3>
+<p class="small">An educational Google Cloud provider example. It does not deploy anything by itself.</p>
+<pre class="code">terraform {
+  required_providers {
+    google = {
+      source = "hashicorp/google"
+    }
+  }
+}
+
+provider "google" {
+  project = "YOUR_PROJECT_ID"
+  region  = "YOUR_REGION"
+}</pre>
+<button onclick="copyCode()">Copy Example</button>
+<p class="small" id="copyStatus"></p>
+</div>
+</section>
+
+<section id="assistant">
+<h2 class="section">☁ Google Cloud Setup Assistant</h2>
+<div class="card">
+<p class="small">Enter your project information to prepare a configuration checklist.</p>
+<label for="project">Google Cloud Project ID</label>
+<input type="text" id="project" placeholder="Enter your project ID">
+<label for="region">Preferred region</label>
+<select id="region">
+<option value="">Select a region</option>
+<option value="asia-south1">Mumbai (asia-south1)</option>
+<option value="asia-south2">Delhi (asia-south2)</option>
+<option value="us-central1">Iowa (us-central1)</option>
+<option value="europe-west1">Belgium (europe-west1)</option>
+</select>
+<button onclick="prepareSetup()">Prepare Setup Checklist</button>
+<div id="result" class="small" style="margin-top:15px"></div>
+</div>
+</section>
+
+<section>
+<h2 class="section">📚 Learning Resources</h2>
+<div class="grid">
+<div class="card">
+<h3>Google Cloud</h3>
+<p class="small">Explore official cloud learning documentation.</p>
+<a href="https://cloud.google.com/docs" target="_blank">Google Cloud Docs ↗</a>
+</div>
+<div class="card">
+<h3>Terraform</h3>
+<p class="small">Learn Infrastructure as Code from the official documentation.</p>
+<a href="https://developer.hashicorp.com/terraform/docs" target="_blank">Terraform Docs ↗</a>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<strong>☁ Cloud Campus</strong>
+<p>Learn Cloud. Practice Terraform. Build Your Future.</p>
+<p class="small">Open-source student learning project.</p>
+</footer>
+
+<script>
+const checks=[...document.querySelectorAll('#tasks input')];
+
+function updateProgress(){
+let done=checks.filter(c=>c.checked).length;
+let percent=Math.round(done/checks.length*100);
+document.getElementById('completed').textContent=done;
+document.getElementById('remaining').textContent=checks.length-done;
+document.getElementById('percent').textContent=percent+'%';
+document.getElementById('bar').style.width=percent+'%';
+document.getElementById('status').textContent=
+done===checks.length?'Congratulations! All learning tasks completed!':
+'You have completed '+done+' of '+checks.length+' tasks.';
+checks.forEach(c=>c.parentElement.classList.toggle('done',c.checked));
+localStorage.setItem('cloudCampusTasks',JSON.stringify(checks.map(c=>c.checked)));
+}
+
+const saved=JSON.parse(localStorage.getItem('cloudCampusTasks')||'[]');
+checks.forEach((c,i)=>{
+c.checked=!!saved[i];
+c.addEventListener('change',updateProgress);
+});
+updateProgress();
+
+function copyCode(){
+const code=document.querySelector('.code').innerText;
+if(navigator.clipboard){
+navigator.clipboard.writeText(code).then(()=>{
+document.getElementById('copyStatus').textContent='Example copied!';
+}).catch(()=>{
+document.getElementById('copyStatus').textContent='Select and copy the code manually.';
+});
+}else{
+document.getElementById('copyStatus').textContent='Select and copy the code manually.';
+}
+}
+
+function prepareSetup(){
+const project=document.getElementById('project').value.trim();
+const region=document.getElementById('region').value;
+const result=document.getElementById('result');
+if(!/^[a-z][a-z0-9-]{4,28}[a-z0-9]$/.test(project)){
+result.textContent='Please enter a valid Google Cloud project ID (6–30 characters, lowercase letters, numbers and hyphens).';
+return;
+}
+if(!region){
+result.textContent='Please select a cloud region.';
+return;
+}
+result.innerHTML='<strong>Setup checklist prepared!</strong><br>Project ID: '+project+'<br>Region: '+region+'<br><br>Next, verify your project, permissions, billing settings and Terraform configuration in Google Cloud before any deployment.';
+}
+</script>
+</body>
+</html>
