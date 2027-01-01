@@ -292,7 +292,40 @@ footer {
   background: #34a853;
   transition: width .3s ease;
 }
-  
+ /* CLOUD CAMPUS PHASE 3 */
+
+.phase3 {
+    margin: 30px auto;
+    padding: 25px;
+    max-width: 1000px;
+    background: #f4f7ff;
+    border-radius: 15px;
+    color: #1e293b;
+}
+
+.phase3 h2 {
+    color: #2563eb;
+    text-align: center;
+}
+
+.phase3 .learning-goal,
+.phase3 .recent-activity {
+    background: white;
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+}
+
+.phase3 progress {
+    width: 100%;
+    height: 18px;
+    accent-color: #2563eb;
+}
+
+.phase3 li {
+    padding: 8px;
+} 
 </style>
 </head>
 
@@ -524,6 +557,31 @@ function prepareSetup() {
     '. Next verify billing, permissions and Terraform configuration in Google Cloud.';
 }
 </script>
+<!-- CLOUD CAMPUS PHASE 3 -->
+<section class="phase3" id="phase3">
+    <h2>Cloud Campus - Phase 3</h2>
+    <p>Welcome to your Student Learning Dashboard!</p>
 
+    <div class="achievement">
+        <h3>🏆 Your Achievements</h3>
+        <p>Keep learning and unlock new achievements.</p>
+    </div>
+
+    <div class="learning-goal">
+        <h3>🎯 Weekly Learning Goal</h3>
+        <p>Complete your weekly learning activities.</p>
+        <progress value="40" max="100"></progress>
+        <p>40% Completed</p>
+    </div>
+
+    <div class="recent-activity">
+        <h3>📚 Recent Activity</h3>
+        <ul>
+            <li>Phase 1 - Completed</li>
+            <li>Phase 2 - Completed</li>
+            <li>Phase 3 - In Progress</li>
+        </ul>
+    </div>
+</section>
 </body>
 </html>
