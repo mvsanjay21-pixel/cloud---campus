@@ -8,6 +8,87 @@
 <title>Cloud Campus | Cloud Learning Platform</title>
 
 <style>
+
+/* CLOUD CAMPUS - MOBILE RESPONSIVE FIX */
+
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+img,
+video,
+iframe {
+  max-width: 100%;
+}
+
+.phase3 {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding: 20px;
+  margin: 0 auto;
+}
+
+.phase3 * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.achievement,
+.learning-goal,
+.recent-activity {
+  width: 100%;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+@media screen and (max-width: 600px) {
+  .topbar {
+    padding: 10px 12px;
+    height: auto;
+    min-height: 60px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .brand {
+    font-size: 18px;
+  }
+
+  .top-right {
+    font-size: 12px;
+  }
+
+  main {
+    padding: 12px;
+  }
+
+  .phase3 {
+    padding: 16px 12px;
+  }
+
+  .phase3 h2 {
+    font-size: 23px;
+    overflow-wrap: anywhere;
+  }
+
+  .phase3 button {
+    max-width: 100%;
+    white-space: normal;
+  }
+}
+
+/* KEEP YOUR EXISTING CSS BELOW THIS LINE */
+
+</style>
+</head>
 :root {
   --blue:#4285f4;
   --dark:#174ea6;
