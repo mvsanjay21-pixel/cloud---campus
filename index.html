@@ -8,87 +8,6 @@
 <title>Cloud Campus | Cloud Learning Platform</title>
 
 <style>
-
-/* CLOUD CAMPUS - MOBILE RESPONSIVE FIX */
-
-html,
-body {
-  width: 100%;
-  max-width: 100%;
-  overflow-x: hidden;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-img,
-video,
-iframe {
-  max-width: 100%;
-}
-
-.phase3 {
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
-  padding: 20px;
-  margin: 0 auto;
-}
-
-.phase3 * {
-  min-width: 0;
-  max-width: 100%;
-}
-
-.achievement,
-.learning-goal,
-.recent-activity {
-  width: 100%;
-  max-width: 100%;
-  overflow-wrap: anywhere;
-}
-
-@media screen and (max-width: 600px) {
-  .topbar {
-    padding: 10px 12px;
-    height: auto;
-    min-height: 60px;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .brand {
-    font-size: 18px;
-  }
-
-  .top-right {
-    font-size: 12px;
-  }
-
-  main {
-    padding: 12px;
-  }
-
-  .phase3 {
-    padding: 16px 12px;
-  }
-
-  .phase3 h2 {
-    font-size: 23px;
-    overflow-wrap: anywhere;
-  }
-
-  .phase3 button {
-    max-width: 100%;
-    white-space: normal;
-  }
-}
-
-/* KEEP YOUR EXISTING CSS BELOW THIS LINE */
-
-</style>
-</head>
 :root {
   --blue:#4285f4;
   --dark:#174ea6;
@@ -98,15 +17,33 @@ iframe {
   --border:#e3e8ef;
   --white:#fff;
 }
-* {box-sizing:border-box}
+
+* {
+  box-sizing:border-box;
+}
+
+html,
 body {
+  width:100%;
+  max-width:100%;
   margin:0;
+  overflow-x:hidden;
+}
+
+body {
   font-family:Arial,Helvetica,sans-serif;
   background:var(--bg);
   color:var(--text);
 }
+
+img,
+video,
+iframe {
+  max-width:100%;
+}
+
 .topbar {
-  height:68px;
+  min-height:68px;
   background:white;
   border-bottom:1px solid var(--border);
   display:flex;
@@ -116,21 +53,31 @@ body {
   position:sticky;
   top:0;
   z-index:10;
+  gap:12px;
 }
+
 .brand {
   font-size:21px;
   font-weight:700;
   color:#1967d2;
 }
-.brand span {color:#fbbc04}
+
+.brand span {
+  color:#fbbc04;
+}
+
 .top-right {
   font-size:13px;
   color:var(--muted);
 }
+
 .layout {
   display:flex;
   min-height:calc(100vh - 68px);
+  width:100%;
+  min-width:0;
 }
+
 .sidebar {
   width:235px;
   background:white;
@@ -138,6 +85,7 @@ body {
   padding:22px 14px;
   flex-shrink:0;
 }
+
 .side-title {
   color:#80868b;
   font-size:11px;
@@ -145,6 +93,7 @@ body {
   padding:10px 12px;
   letter-spacing:1px;
 }
+
 .sidebar a {
   display:block;
   text-decoration:none;
@@ -154,18 +103,22 @@ body {
   border-radius:8px;
   font-size:14px;
 }
+
 .sidebar a:hover,
 .sidebar a.active {
   background:#e8f0fe;
   color:#1967d2;
 }
+
 main {
   flex:1;
   min-width:0;
+  width:100%;
   max-width:1250px;
-  margin:auto;
+  margin:0 auto;
   padding:30px;
 }
+
 .welcome {
   background:linear-gradient(115deg,#174ea6,#4285f4);
   color:white;
@@ -173,15 +126,18 @@ main {
   padding:34px;
   margin-bottom:25px;
 }
+
 .welcome h1 {
   font-size:29px;
   margin:0 0 12px;
 }
+
 .welcome p {
   color:#e8f0fe;
   line-height:1.7;
   max-width:650px;
 }
+
 .btn {
   display:inline-block;
   border:0;
@@ -193,25 +149,30 @@ main {
   text-decoration:none;
   cursor:pointer;
 }
+
 .btn-blue {
   background:#1a73e8;
   color:white;
 }
+
 .section-title {
   font-size:21px;
   margin:28px 0 7px;
 }
+
 .subtitle {
   font-size:13px;
   color:var(--muted);
   line-height:1.6;
 }
+
 .stats {
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
   gap:16px;
   margin:22px 0;
 }
+
 .card {
   background:white;
   border:1px solid var(--border);
@@ -219,7 +180,9 @@ main {
   padding:21px;
   margin-bottom:17px;
   box-shadow:0 2px 7px rgba(60,64,67,.04);
+  min-width:0;
 }
+
 .stat-number {
   display:block;
   font-size:29px;
@@ -227,31 +190,43 @@ main {
   font-weight:bold;
   margin:10px 0;
 }
+
 .stat-label {
   color:#5f6368;
   font-size:13px;
 }
+
 .grid {
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
   gap:16px;
 }
+
 .task {
   display:flex;
   align-items:center;
   gap:12px;
   padding:14px 0;
   border-bottom:1px solid #edf0f4;
+  min-width:0;
 }
+
 .task input {
   width:19px;
   height:19px;
+  flex:0 0 19px;
   accent-color:#1a73e8;
 }
+
+.task label {
+  overflow-wrap:anywhere;
+}
+
 .task.done label {
   text-decoration:line-through;
   color:#80868b;
 }
+
 .progress {
   height:10px;
   background:#e8eaed;
@@ -259,24 +234,31 @@ main {
   overflow:hidden;
   margin-top:20px;
 }
+
 #bar {
   height:100%;
   width:0;
   background:#1a73e8;
   transition:width .3s;
 }
-input,select {
+
+input,
+select {
   width:100%;
+  max-width:100%;
   padding:13px;
   margin:9px 0 16px;
   border:1px solid #dadce0;
   border-radius:7px;
   background:white;
 }
-input:focus,select:focus {
+
+input:focus,
+select:focus {
   outline:2px solid #a8c7fa;
   border-color:#4285f4;
 }
+
 pre {
   background:#202b3c;
   color:#dce8ff;
@@ -285,13 +267,16 @@ pre {
   overflow-x:auto;
   font-size:13px;
   line-height:1.7;
+  max-width:100%;
 }
+
 .resource {
   color:#1967d2;
   font-weight:bold;
   text-decoration:none;
   font-size:14px;
 }
+
 button {
   border:0;
   border-radius:7px;
@@ -299,6 +284,15 @@ button {
   padding:12px 17px;
   font-weight:bold;
 }
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline:3px solid #a8c7fa;
+  outline-offset:2px;
+}
+
 footer {
   padding:25px;
   text-align:center;
@@ -307,13 +301,110 @@ footer {
   color:#5f6368;
   font-size:13px;
 }
+
 .small {
   font-size:13px;
   color:#5f6368;
   line-height:1.7;
 }
-@media(max-width:750px) {
-  .layout {display:block}
+
+/* CLOUD CAMPUS PHASE 2 */
+.achievement {
+  background:#f8fafd;
+  border:1px solid #e3e8ef;
+  border-radius:12px;
+  padding:16px;
+  margin-bottom:12px;
+}
+
+.achievement.unlocked {
+  background:#e8f0fe;
+  border-color:#4285f4;
+}
+
+.badge-status {
+  display:inline-block;
+  padding:6px 12px;
+  border-radius:20px;
+  background:#e8eaed;
+  color:#5f6368;
+  font-size:12px;
+  font-weight:bold;
+}
+
+.achievement.unlocked .badge-status {
+  background:#d2e3fc;
+  color:#174ea6;
+}
+
+#learningBar,
+#weeklyBar {
+  height:100%;
+  width:0%;
+  background:#34a853;
+  transition:width .3s ease;
+}
+
+/* CLOUD CAMPUS PHASE 3.1 */
+.phase3 {
+  width:100%;
+  max-width:1000px;
+  min-width:0;
+  margin:30px auto;
+  padding:25px;
+  background:#f4f7ff;
+  border-radius:15px;
+  color:#1e293b;
+}
+
+.phase3 h2 {
+  color:#2563eb;
+  text-align:center;
+}
+
+.phase3 .achievement,
+.phase3 .learning-goal,
+.phase3 .recent-activity {
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+
+.phase3 .learning-goal,
+.phase3 .recent-activity {
+  background:white;
+  padding:20px;
+  margin-top:20px;
+  border-radius:12px;
+  box-shadow:0 3px 10px rgba(0,0,0,.08);
+}
+
+.phase3 progress {
+  display:block;
+  width:100%;
+  max-width:100%;
+  height:18px;
+  accent-color:#2563eb;
+}
+
+.phase3 li {
+  padding:8px;
+  overflow-wrap:anywhere;
+}
+
+.phase3 button {
+  background:#1a73e8;
+  color:white;
+  min-height:44px;
+  padding:12px 18px;
+}
+
+@media (max-width:750px) {
+  .layout {
+    display:block;
+  }
+
   .sidebar {
     width:100%;
     border-right:0;
@@ -322,103 +413,114 @@ footer {
     display:flex;
     overflow-x:auto;
     gap:5px;
+    -webkit-overflow-scrolling:touch;
   }
-  .side-title {display:none}
+
+  .side-title {
+    display:none;
+  }
+
   .sidebar a {
     white-space:nowrap;
     padding:11px;
     font-size:12px;
+    flex:0 0 auto;
   }
-  main {padding:17px}
-  .welcome {padding:25px 19px}
-  .welcome h1 {font-size:24px}
-  .stats {grid-template-columns:1fr}
-  .grid {grid-template-columns:1fr}
-  .topbar {padding:0 16px}
-}
-/* CLOUD CAMPUS PHASE 2 */
 
-.achievement {
-  background: #f8fafd;
-  border: 1px solid #e3e8ef;
-  border-radius: 12px;
-  padding: 16px;
-  margin-bottom: 12px;
-}
+  main {
+    width:100%;
+    padding:17px;
+  }
 
-.achievement.unlocked {
-  background: #e8f0fe;
-  border-color: #4285f4;
-}
+  .welcome {
+    padding:25px 19px;
+  }
 
-.badge-status {
-  display: inline-block;
-  padding: 6px 12px;
-  border-radius: 20px;
-  background: #e8eaed;
-  color: #5f6368;
-  font-size: 12px;
-  font-weight: bold;
-}
+  .welcome h1 {
+    font-size:24px;
+  }
 
-.achievement.unlocked .badge-status {
-  background: #d2e3fc;
-  color: #174ea6;
+  .stats,
+  .grid {
+    grid-template-columns:1fr;
+  }
+
+  .topbar {
+    padding:10px 16px;
+    min-height:60px;
+    flex-wrap:wrap;
+  }
+
+  .phase3 {
+    padding:18px;
+    margin:22px auto;
+  }
 }
 
-#learningBar,
-#weeklyBar {
-  height: 100%;
-  width: 0%;
-  background: #34a853;
-  transition: width .3s ease;
-}
- /* CLOUD CAMPUS PHASE 3 */
+@media (max-width:480px) {
+  main {
+    padding:12px;
+  }
 
-.phase3 {
-    margin: 30px auto;
-    padding: 25px;
-    max-width: 1000px;
-    background: #f4f7ff;
-    border-radius: 15px;
-    color: #1e293b;
-}
+  .topbar {
+    padding:10px 12px;
+  }
 
-.phase3 h2 {
-    color: #2563eb;
-    text-align: center;
-}
+  .brand {
+    font-size:18px;
+  }
 
-.phase3 .learning-goal,
-.phase3 .recent-activity {
-    background: white;
-    padding: 20px;
-    margin-top: 20px;
-    border-radius: 12px;
-    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
-}
+  .top-right {
+    font-size:12px;
+  }
 
-.phase3 progress {
-    width: 100%;
-    height: 18px;
-    accent-color: #2563eb;
-}
+  .welcome {
+    padding:21px 16px;
+  }
 
-.phase3 li {
-    padding: 8px;
-} 
+  .welcome h1 {
+    font-size:22px;
+    overflow-wrap:anywhere;
+  }
+
+  .card {
+    padding:16px;
+  }
+
+  .phase3 {
+    padding:15px 12px;
+    border-radius:12px;
+  }
+
+  .phase3 h2 {
+    font-size:22px;
+    overflow-wrap:anywhere;
+  }
+
+  .phase3 .learning-goal,
+  .phase3 .recent-activity {
+    padding:15px;
+  }
+
+  .phase3 button {
+    width:100%;
+    white-space:normal;
+  }
+
+  pre {
+    font-size:12px;
+  }
+}
 </style>
 </head>
 
 <body>
-
 <header class="topbar">
   <div class="brand">☁ Cloud <span>Campus</span></div>
   <div class="top-right">Student Workspace</div>
 </header>
 
 <div class="layout">
-
 <aside class="sidebar">
   <div class="side-title">WORKSPACE</div>
   <a class="active" href="#dashboard">▦ Dashboard</a>
@@ -426,10 +528,10 @@ footer {
   <a href="#terraform">⌘ Terraform Lab</a>
   <a href="#assistant">☁ Cloud Assistant</a>
   <a href="#resources">▤ Resources</a>
+  <a href="#phase3">★ Phase 3.1</a>
 </aside>
 
 <main>
-
 <section class="welcome">
   <h1>Welcome to Cloud Campus 👋</h1>
   <p>Your student workspace to explore cloud computing,
@@ -440,7 +542,6 @@ footer {
 <section id="dashboard">
   <h2 class="section-title">Student Dashboard</h2>
   <p class="subtitle">Your cloud learning progress at a glance.</p>
-
   <div class="stats">
     <div class="card">
       <div class="stat-label">Completed Tasks</div>
@@ -460,24 +561,21 @@ footer {
 <section class="card" id="checklist">
   <h2>✓ Deployment Readiness</h2>
   <p class="small">Complete these six learning and preparation tasks.</p>
-
   <div id="tasks">
-    <div class="task"><input type="checkbox"><label>Understand cloud computing fundamentals</label></div>
-    <div class="task"><input type="checkbox"><label>Create a Google Cloud project</label></div>
-    <div class="task"><input type="checkbox"><label>Learn Terraform basics</label></div>
-    <div class="task"><input type="checkbox"><label>Review Terraform configuration</label></div>
-    <div class="task"><input type="checkbox"><label>Verify project ID and region</label></div>
-    <div class="task"><input type="checkbox"><label>Review billing and permissions</label></div>
+    <div class="task"><input type="checkbox" id="task1"><label for="task1">Understand cloud computing fundamentals</label></div>
+    <div class="task"><input type="checkbox" id="task2"><label for="task2">Create a Google Cloud project</label></div>
+    <div class="task"><input type="checkbox" id="task3"><label for="task3">Learn Terraform basics</label></div>
+    <div class="task"><input type="checkbox" id="task4"><label for="task4">Review Terraform configuration</label></div>
+    <div class="task"><input type="checkbox" id="task5"><label for="task5">Verify project ID and region</label></div>
+    <div class="task"><input type="checkbox" id="task6"><label for="task6">Review billing and permissions</label></div>
   </div>
-
   <div class="progress"><div id="bar"></div></div>
-  <p id="status" class="small">Start your first learning task!</p>
+  <p id="status" class="small" aria-live="polite">Start your first learning task!</p>
 </section>
 
 <section id="terraform">
   <h2 class="section-title">Terraform Learning Lab</h2>
   <p class="subtitle">Learn Infrastructure as Code with Google Cloud.</p>
-
   <div class="grid">
     <div class="card">
       <h3>What is Terraform?</h3>
@@ -490,7 +588,6 @@ footer {
       configurations and manage cloud resources consistently.</p>
     </div>
   </div>
-
   <div class="card">
     <h3>Google Cloud Configuration Example</h3>
     <p class="small">Educational example. Replace the project placeholder before real use.</p>
@@ -501,13 +598,12 @@ footer {
     }
   }
 }
-
 provider "google" {
   project = "YOUR_PROJECT_ID"
   region  = "asia-south1"
 }</pre>
     <button class="btn-blue" onclick="copyTerraform()">Copy Example</button>
-    <p id="copyStatus" class="small"></p>
+    <p id="copyStatus" class="small" aria-live="polite"></p>
   </div>
 </section>
 
@@ -515,9 +611,8 @@ provider "google" {
   <h2 class="section-title">Google Cloud Setup Assistant</h2>
   <div class="card">
     <p class="small">Enter your project details to generate a preparation summary.</p>
-
     <label for="project">Google Cloud Project ID</label>
-    <input id="project" placeholder="Enter your project ID">
+    <input id="project" placeholder="Enter your project ID" autocomplete="off">
 
     <label for="region">Cloud Region</label>
     <select id="region">
@@ -527,7 +622,6 @@ provider "google" {
       <option value="us-central1">Iowa – us-central1</option>
       <option value="europe-west1">Belgium – europe-west1</option>
     </select>
-
     <button class="btn-blue" onclick="prepareSetup()">Check Setup Details</button>
     <p id="result" class="small" aria-live="polite"></p>
   </div>
@@ -539,16 +633,43 @@ provider "google" {
     <div class="card">
       <h3>Google Cloud</h3>
       <p class="small">Explore cloud services and documentation.</p>
-      <a class="resource" href="https://cloud.google.com/docs" target="_blank" rel="noopener">Explore Google Cloud →</a>
+      <a class="resource" href="https://cloud.google.com/docs" target="_blank" rel="noopener noreferrer">Explore Google Cloud →</a>
     </div>
     <div class="card">
       <h3>Terraform</h3>
       <p class="small">Learn Infrastructure as Code and configuration.</p>
-      <a class="resource" href="https://developer.hashicorp.com/terraform/docs" target="_blank" rel="noopener">Explore Terraform →</a>
+      <a class="resource" href="https://developer.hashicorp.com/terraform/docs" target="_blank" rel="noopener noreferrer">Explore Terraform →</a>
     </div>
   </div>
 </section>
 
+<!-- CLOUD CAMPUS PHASE 3.1 -->
+<section class="phase3" id="phase3">
+  <h2>Cloud Campus - Phase 3.1</h2>
+  <p>Welcome to your Interactive Student Dashboard!</p>
+
+  <div class="achievement">
+    <h3>🏆 Your Achievements</h3>
+    <p>Keep learning and unlock new achievements.</p>
+  </div>
+
+  <div class="learning-goal">
+    <h3>🎯 Weekly Learning Goal</h3>
+    <p>Completed Tasks: <span id="phase3Counter">0</span> / 10</p>
+    <progress id="phase3Progress" value="0" max="100"></progress>
+    <p id="phase3Percentage" aria-live="polite">0% Completed</p>
+    <button type="button" onclick="completeTask()">Complete Task +</button>
+  </div>
+
+  <div class="recent-activity">
+    <h3>📚 Recent Activity</h3>
+    <ul>
+      <li>Phase 1 - Completed</li>
+      <li>Phase 2 - Completed</li>
+      <li>Phase 3 - In Progress</li>
+    </ul>
+  </div>
+</section>
 </main>
 </div>
 
@@ -559,166 +680,130 @@ provider "google" {
 </footer>
 
 <script>
-const tasks = [...document.querySelectorAll('#tasks input')];
+"use strict";
+
+const tasks = Array.from(document.querySelectorAll("#tasks input"));
 
 function update() {
-  const done = tasks.filter(t => t.checked).length;
-  const percent = Math.round(done / tasks.length * 100);
+  const done = tasks.filter(task => task.checked).length;
+  const percent = tasks.length ? Math.round(done / tasks.length * 100) : 0;
 
-  document.getElementById('completed').textContent = done;
-  document.getElementById('remaining').textContent = tasks.length - done;
-  document.getElementById('percent').textContent = percent + '%';
-  document.getElementById('bar').style.width = percent + '%';
+  document.getElementById("completed").textContent = done;
+  document.getElementById("remaining").textContent = tasks.length - done;
+  document.getElementById("percent").textContent = percent + "%";
+  document.getElementById("bar").style.width = percent + "%";
 
-  document.getElementById('status').textContent =
-    percent === 100 ? 'All preparation tasks completed!' :
-    done + ' of ' + tasks.length + ' tasks completed.';
+  document.getElementById("status").textContent =
+    percent === 100
+      ? "All preparation tasks completed!"
+      : done + " of " + tasks.length + " tasks completed.";
 
-  tasks.forEach(t =>
-    t.parentElement.classList.toggle('done', t.checked)
-  );
+  tasks.forEach(task => {
+    task.parentElement.classList.toggle("done", task.checked);
+  });
 
-  localStorage.setItem(
-    'cloudCampusProgress',
-    JSON.stringify(tasks.map(t => t.checked))
-  );
+  try {
+    localStorage.setItem(
+      "cloudCampusProgress",
+      JSON.stringify(tasks.map(task => task.checked))
+    );
+  } catch (error) {
+    console.warn("Could not save checklist progress:", error);
+  }
 }
 
 let saved = [];
 try {
-  saved = JSON.parse(localStorage.getItem('cloudCampusProgress') || '[]');
-} catch(e) {
+  saved = JSON.parse(localStorage.getItem("cloudCampusProgress") || "[]");
+  if (!Array.isArray(saved)) saved = [];
+} catch (error) {
   saved = [];
 }
 
-tasks.forEach((t,i) => {
-  t.checked = !!saved[i];
-  t.addEventListener('change', update);
+tasks.forEach((task, index) => {
+  task.checked = Boolean(saved[index]);
+  task.addEventListener("change", update);
 });
 update();
 
-function copyTerraform() {
-  const code = document.getElementById('terraformCode').innerText;
+async function copyTerraform() {
+  const code = document.getElementById("terraformCode").innerText;
+  const status = document.getElementById("copyStatus");
 
-  if (navigator.clipboard) {
-    navigator.clipboard.writeText(code)
-      .then(() => {
-        document.getElementById('copyStatus').textContent =
-          'Terraform example copied!';
-      })
-      .catch(() => {
-        document.getElementById('copyStatus').textContent =
-          'Please select and copy the example manually.';
-      });
-  } else {
-    document.getElementById('copyStatus').textContent =
-      'Please select and copy the example manually.';
+  try {
+    await navigator.clipboard.writeText(code);
+    status.textContent = "Terraform example copied!";
+  } catch (error) {
+    status.textContent = "Clipboard access is unavailable. Please select and copy the example manually.";
   }
 }
 
 function prepareSetup() {
-  const project = document.getElementById('project').value.trim();
-  const region = document.getElementById('region').value;
-  const result = document.getElementById('result');
+  const project = document.getElementById("project").value.trim();
+  const region = document.getElementById("region").value;
+  const result = document.getElementById("result");
 
   if (!/^[a-z][a-z0-9-]{4,28}[a-z0-9]$/.test(project)) {
     result.textContent =
-      'Enter a valid Google Cloud project ID (6–30 characters).';
+      "Enter a valid Google Cloud project ID (6–30 characters).";
     return;
   }
 
   if (!region) {
-    result.textContent = 'Please select a cloud region.';
+    result.textContent = "Please select a cloud region.";
     return;
   }
 
   result.textContent =
-    'Setup preparation complete! Project: ' + project +
-    ' | Region: ' + region +
-    '. Next verify billing, permissions and Terraform configuration in Google Cloud.';
+    "Setup preparation complete! Project: " + project +
+    " | Region: " + region +
+    ". Next verify billing, permissions and Terraform configuration in Google Cloud.";
 }
+
 /* CLOUD CAMPUS PHASE 3.1 */
-
 const weeklyGoal = 10;
+let completedTasks = 0;
 
-let completedTasks = Number(
-    localStorage.getItem("cloudCampusTasks") || 0
-);
+try {
+  const storedTasks = Number(localStorage.getItem("cloudCampusTasks") || 0);
+  completedTasks = Number.isFinite(storedTasks)
+    ? Math.max(0, Math.min(weeklyGoal, Math.floor(storedTasks)))
+    : 0;
+} catch (error) {
+  completedTasks = 0;
+}
 
 function updateDashboard() {
-    const percentage = Math.min(
-        100,
-        Math.round((completedTasks / weeklyGoal) * 100)
-    );
+  const percentage = Math.min(
+    100,
+    Math.round((completedTasks / weeklyGoal) * 100)
+  );
 
-    document.getElementById("phase3Progress").value = percentage;
+  document.getElementById("phase3Progress").value = percentage;
+  document.getElementById("phase3Counter").textContent = completedTasks;
+  document.getElementById("phase3Percentage").textContent =
+    percentage + "% Completed";
 
-    document.getElementById("phase3Counter").textContent =
-        completedTasks;
-
-    document.getElementById("phase3Percentage").textContent =
-        percentage + "% Completed";
-
-    localStorage.setItem("cloudCampusTasks", completedTasks);
+  try {
+    localStorage.setItem("cloudCampusTasks", String(completedTasks));
+  } catch (error) {
+    console.warn("Could not save weekly goal progress:", error);
+  }
 }
 
 function completeTask() {
-    if (completedTasks < weeklyGoal) {
-        completedTasks++;
-        updateDashboard();
-    }
-}
-document.addEventListener("DOMContentLoaded", function() {
+  if (completedTasks < weeklyGoal) {
+    completedTasks += 1;
     updateDashboard();
-});
+  }
+
+  if (completedTasks === weeklyGoal) {
+    document.getElementById("phase3Percentage").textContent =
+      "100% Completed — weekly goal achieved!";
+  }
+}
+
+updateDashboard();
 </script>
-<!-- CLOUD CAMPUS PHASE 3.1 -->
-
-<section class="phase3" id="phase3">
-
-    <h2>Cloud Campus - Phase 3.1</h2>
-
-    <p>Welcome to your Interactive Student Dashboard!</p>
-
-    <div class="achievement">
-        <h3>🏆 Your Achievements</h3>
-        <p>Keep learning and unlock new achievements.</p>
-    </div>
-
-    <div class="learning-goal">
-
-        <h3>🎯 Weekly Learning Goal</h3>
-
-        <p>Completed Tasks:
-            <span id="phase3Counter">0</span> / 10
-        </p>
-
-        <progress
-            id="phase3Progress"
-            value="0"
-            max="100">
-        </progress>
-
-        <p id="phase3Percentage">0% Completed</p>
-
-        <button onclick="completeTask()">
-            Complete Task +
-        </button>
-
-    </div>
-
-    <div class="recent-activity">
-
-        <h3>📚 Recent Activity</h3>
-
-        <ul>
-            <li>Phase 1 - Completed</li>
-            <li>Phase 2 - Completed</li>
-            <li>Phase 3 - In Progress</li>
-        </ul>
-
-    </div>
-
-</section>
 </body>
 </html>
